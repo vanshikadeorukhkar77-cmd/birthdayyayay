@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
+<meta name="theme-color" content="#0a0a0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,700;0,900;1,700&family=Cormorant+Garamond:ital,wght@1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0d; --cream:#f1dfc4; --gold:#e8c987; --paper:#efdcc0; --pink:#e7a9a4;
+  --serif:'Bodoni Moda','Didot',Georgia,serif;
+  --italic:'Cormorant Garamond',Georgia,serif;
+  --hand:'Caveat','Segoe Print',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:var(--italic);overflow-x:hidden;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+section{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 20px;position:relative}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- 1. HERO ---------- */
+.title{font-family:var(--serif);font-weight:900;font-size:clamp(44px,12vw,84px);line-height:.92;
+  color:var(--cream);text-align:left;letter-spacing:-.01em;text-shadow:0 0 30px rgba(241,223,196,.25)}
+.title span{display:block}
+.title span:last-child{margin-left:.35em}
+.stage{position:relative;width:min(300px,78vw);aspect-ratio:1/1.05;margin-top:22px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(.6deg)}}
+.case{position:absolute;left:0;top:6%;width:70%;height:78%;border:2px solid rgba(255,255,255,.55);border-radius:6px;
+  background:radial-gradient(circle at 40% 40%,#f2a93c,#c8601c 55%,#5a2410);box-shadow:0 0 0 6px rgba(255,255,255,.08) inset}
+.case::after{content:"";position:absolute;inset:14% 18% 18% 14%;border-radius:50%;
+  background:repeating-radial-gradient(circle,rgba(255,235,190,.5) 0 2px,transparent 2px 9px);opacity:.6}
+.disc{position:absolute;right:0;top:30%;width:68%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle,#0a0a0d 0 7%,#d9d6d0 7% 15%,transparent 15%),
+    conic-gradient(from 20deg,#f4e7cf,#e6d3b5,#fbf1de,#d8c3a0,#f4e7cf);
+  box-shadow:0 8px 30px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.35) inset;animation:spin 18s linear infinite}
+.disc i{position:absolute;font-style:normal;font-size:18px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star{position:absolute;left:46%;top:-1%;font-size:46px;color:#f0b66c;filter:drop-shadow(0 0 8px #f0b66c);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.8) rotate(25deg);opacity:.75}}
+.mini{position:absolute;width:24%;aspect-ratio:3/4;background:#f6efe2;padding:3px 3px 10px;box-shadow:0 6px 14px rgba(0,0,0,.6)}
+.mini.a{left:-4%;bottom:6%;transform:rotate(-12deg)}
+.mini.b{left:12%;bottom:-2%;transform:rotate(6deg)}
+.quote{font-family:var(--italic);font-style:italic;color:var(--gold);font-size:clamp(20px,5vw,26px);text-align:center;margin-top:34px;line-height:1.25}
+.scroll{position:absolute;bottom:22px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#8d8576;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ---------- photo slots (placeholder shows until a real image loads) ---------- */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#6b4a35,#c79a6c 50%,#3b2a22)}
+.ph::before{content:"♡";position:absolute;inset:0;display:grid;place-items:center;font-size:28px;color:rgba(255,240,220,.45)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+
+/* ---------- 2. GRID ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(520px,100%)}
+.cell{text-align:center;font-family:var(--italic);font-size:14px;color:#9d9484}
+.cell .ph{aspect-ratio:4/5;margin-bottom:6px;transition:transform .5s,filter .5s}
+.cell:hover .ph{transform:scale(1.05) rotate(-1deg);filter:brightness(1.15)}
+.cell:nth-child(3n+2) .ph{background:linear-gradient(135deg,#d8c8ad,#7a6a58 60%,#2a2420)}
+.cell:nth-child(3n) .ph{background:linear-gradient(135deg,#a9803c,#4d3a2b 60%,#1b1714)}
+.grid h2,.heading{grid-column:1/-1}
+.heading{font-family:var(--serif);font-weight:700;font-style:italic;font-size:clamp(26px,7vw,38px);text-align:center;margin-bottom:22px;color:var(--cream)}
+
+/* ---------- 3. NOTE ---------- */
+.stack{display:flex;flex-direction:column;gap:22px;align-items:center;width:min(340px,90vw)}
+.card{width:100%;background:var(--paper);padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.65);border-radius:3px}
+.card.photo{transform:rotate(-2deg)}
+.card.photo .ph{aspect-ratio:16/11;filter:grayscale(.4)}
+.card.photo .doodle{position:absolute;font-size:22px}
+.postcard{transform:rotate(1.5deg);border:6px solid #e9bfb8;text-align:center;padding:30px 22px;position:relative}
+.postcard p{font-family:var(--hand);font-size:clamp(24px,6.5vw,30px);line-height:1.05;color:#5b4636;font-weight:600}
+.postcard::after{content:"";position:absolute;right:10px;top:10px;width:28px;height:34px;border:2px dashed #d99;opacity:.6}
+
+/* ---------- 4. FINALE ---------- */
+.finale{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;max-width:560px}
+.polaroid{position:relative;width:min(230px,58vw);background:#f7f1e6;padding:10px 10px 38px;transform:rotate(-4deg);box-shadow:0 16px 40px rgba(0,0,0,.7)}
+.polaroid .ph{aspect-ratio:4/5}
+.polaroid .tape{position:absolute;top:-14px;left:50%;width:84px;height:26px;transform:translateX(-50%) rotate(3deg);background:rgba(220,200,160,.75)}
+.bouquet{position:absolute;left:-46px;bottom:-14px;font-size:70px;transform:rotate(-14deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.msg{font-family:var(--hand);font-size:clamp(24px,6.4vw,30px);line-height:1.1;max-width:230px;color:var(--cream);text-align:left}
+.sig{margin-top:40px;font-family:var(--italic);font-style:italic;color:var(--gold);font-size:22px;text-align:center}
+
+/* hearts */
+.heart{position:fixed;bottom:-30px;pointer-events:none;opacity:.7;animation:rise linear forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+button.hb{margin-top:26px;background:none;border:1px solid var(--gold);color:var(--gold);font:italic 20px var(--italic);padding:10px 26px;border-radius:40px;cursor:pointer;transition:.3s}
+button.hb:hover{background:var(--gold);color:#111}
+#music{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:10;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(232,201,135,.6);background:rgba(10,10,13,.7);backdrop-filter:blur(6px);color:var(--gold);font-size:20px;cursor:pointer;display:grid;place-items:center}
+#music.playing{animation:spin 6s linear infinite}
+#music.hidden{display:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="music" aria-label="Play or pause music" title="Music">♪</button>
+
+<!-- 1. HERO -->
+<section id="hero">
+  <h1 class="title reveal"><span>happy</span><span>birthday</span></h1>
+  <div class="stage reveal">
+    <div class="star">✶</div>
+    <div class="case"></div>
+    <div class="disc"><i style="left:22%;top:20%;color:#d6586a">✿</i><i style="left:62%;top:30%;color:#9a6bb7">✿</i><i style="left:58%;top:68%;color:#e9a43f">★</i><i style="left:20%;top:62%;color:#d6586a">✦</i></div>
+    <div class="mini a ph"><img src="images/mini-1.jpg" alt="" onerror="this.remove()"></div>
+    <div class="mini b ph"><img src="images/mini-2.jpg" alt="" onerror="this.remove()"></div>
+  </div>
+  <div class="scroll">scroll</div>
+</section>
+
+<!-- 2. GRID -->
+<section id="memories">
+  <h2 class="heading reveal">our little moments</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- 3. NOTE -->
+<section id="note">
+  <div class="stack">
+    <div class="card photo reveal"><div class="ph" style="position:relative"><img src="images/photo-10.jpg" alt="" onerror="this.remove()"><span class="doodle" style="left:8px;top:6px">⭐</span><span class="doodle" style="right:10px;top:8px">❤️</span></div></div>
+    <div class="card postcard reveal"><p>always find time for the things that make you feel happy, to be alive</p></div>
+  </div>
+</section>
+
+<!-- 4. FINALE -->
+<section id="finale">
+  <div class="finale reveal">
+    <div class="polaroid"><span class="tape"></span><div class="ph"><img src="images/photo-11.jpg" alt="" onerror="this.remove()"></div><span class="bouquet">💐</span></div>
+    <p class="msg">Happy Birthday, my love. You make my world brighter just by being in it. I’m so lucky to have you, always and forever.</p>
+  </div>
+  <p class="sig reveal">— with love, forever yours</p>
+  <button class="hb reveal" id="hearts">send some love ♡</button>
+</section>
+
+<script>
+/* ===== EDIT ME: change these texts, or leave as-is ===== */
+const CONFIG = { photosInGrid: 9 };
+
+// build 3x3 grid (photos: images/photo-1.jpg ... photo-9.jpg)
+const grid = document.getElementById('grid');
+for (let i = 1; i <= CONFIG.photosInGrid; i++) {
+  const d = document.createElement('div');
+  d.className = 'cell reveal';
+  d.style.transitionDelay = ((i - 1) % 3) * 0.12 + 's';
+  d.innerHTML = '<div class="ph"><img src="images/photo-' + i + '.jpg" alt="" onerror="this.remove()"></div>(' + i + ')';
+  grid.appendChild(d);
+}
+
+// scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// background music (browsers block autoplay, so it starts on the first tap/scroll/click)
+const bgm = document.getElementById('bgm'), mbtn = document.getElementById('music');
+bgm.volume = 0.6;
+bgm.addEventListener('error', () => mbtn.classList.add('hidden')); // no music.mp3 uploaded yet
+function setPlaying(on) { mbtn.classList.toggle('playing', on); mbtn.textContent = on ? '♪' : '♪̸'; }
+function startMusic() { bgm.play().then(() => setPlaying(true)).catch(() => {}); }
+['pointerdown', 'touchstart', 'keydown'].forEach(ev =>
+  window.addEventListener(ev, function once(e) {
+    if (e.target === mbtn) return;
+    startMusic();
+    ['pointerdown', 'touchstart', 'keydown'].forEach(x => window.removeEventListener(x, once));
+  }, { passive: true }));
+mbtn.addEventListener('click', () => {
+  if (bgm.paused) startMusic(); else { bgm.pause(); setPlaying(false); }
+});
+
+// floating hearts
+function burst() {
+  const set = ['♡', '❤', '✦', '🌷'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = set[Math.floor(Math.random() * set.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.fontSize = 16 + Math.random() * 28 + 'px';
+    h.style.color = Math.random() > .5 ? '#e7a9a4' : '#e8c987';
+    h.style.animationDuration = 3 + Math.random() * 3 + 's';
+    h.style.animationDelay = Math.random() * .8 + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 7000);
+  }
+}
+document.getElementById('hearts').addEventListener('click', burst);
+</script>
+</body>
+</html>
